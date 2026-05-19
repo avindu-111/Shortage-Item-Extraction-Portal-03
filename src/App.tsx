@@ -31,9 +31,22 @@ export default function App() {
           body: formData,
         });
 
+        const contentType = response.headers.get("content-type");
         if (!response.ok) {
-          const errData = await response.json();
-          throw new Error(errData.error || 'Failed to process PDF');
+          let errorMessage = 'Failed to process PDF';
+          if (contentType && contentType.includes("application/json")) {
+            const errData = await response.json();
+            errorMessage = errData.error || errorMessage;
+          } else {
+            const textError = await response.text();
+            console.error("Server returned non-JSON error:", textError);
+            errorMessage = "Server error: The backend service might be unavailable or you are hosting on a static platform like GitHub Pages which doesn't support AI features.";
+          }
+          throw new Error(errorMessage);
+        }
+
+        if (!contentType || !contentType.includes("application/json")) {
+          throw new Error("Server returned an invalid response format. This usually means the backend is not configured correctly on this host.");
         }
 
         const extractedData = await response.json();
