@@ -1,0 +1,8 @@
+{
+  "name": "Job Item Report Portal",
+  "description": "A web portal for uploading, filtering, and processing Job Wise Item Check Reports with shortage calculations and Excel export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
